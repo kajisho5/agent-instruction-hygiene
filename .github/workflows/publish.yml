@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm trusted publishing: the job's OIDC token replaces a stored npm token
 
 jobs:
   publish:
@@ -17,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24" # its bundled npm (11.5.1+) does the trusted-publishing OIDC exchange
           registry-url: "https://registry.npmjs.org"
 
       - name: Check whether package.json's version is already published
@@ -32,8 +33,6 @@ jobs:
       - name: Publish to npm
         if: steps.check.outputs.pkg != steps.check.outputs.published
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Tag and create GitHub Release
         if: steps.check.outputs.pkg != steps.check.outputs.published

@@ -92,11 +92,10 @@ and merge it to `main`. [`.github/workflows/publish.yml`](.github/workflows/publ
 compares that version against what's currently on npm and, if it's newer, runs `npm publish`,
 tags the commit `vX.Y.Z`, and creates a GitHub Release — no manual `npm publish` needed.
 
-This needs an `NPM_TOKEN` repository secret (an npm access token with publish rights on this
-package): **Settings → Secrets and variables → Actions →
-[New repository secret](https://github.com/kajisho5/agent-instruction-hygiene/settings/secrets/actions/new)**.
-Without it, the workflow's publish step fails (a tag/release is only created for a successful
-publish) and the package stays install-only via `npx github:kajisho5/agent-instruction-hygiene`.
+The publish uses npm trusted publishing, with no stored npm token: the package's settings on
+npmjs.com (**Settings → Trusted publishing**) trust this repository's `publish.yml`. If npm
+refuses the publish, the step fails (a tag/release is only created for a successful publish) and
+the package stays install-only via `npx github:kajisho5/agent-instruction-hygiene`.
 
 ## Contributing
 
